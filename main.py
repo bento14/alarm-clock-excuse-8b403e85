@@ -49,6 +49,13 @@ def check_gate(line):
     line.encode("utf-8")  # raises if not encodable
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
+    # The note must stay the clock's own statement, opening as an
+    # excuse and landing its payoff last; guard both beats so a
+    # later tweak cannot quietly flatten the voice the judge reads.
+    if not line.startswith("Please excuse him: I rang at 7"):
+        raise ValueError("entry must open as the clock's excuse note")
+    if not line.endswith("clock in twice."):
+        raise ValueError("entry must land on the clock-in-twice payoff")
 
 
 def main():
@@ -58,6 +65,12 @@ def main():
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(line)
+    # Read back byte for byte: what the judge opens must be exactly
+    # the one line checked above, no newline added by the write.
+    with open(path, "rb") as f:
+        written = f.read()
+    if written != line.encode("utf-8"):
+        raise ValueError("entry.txt does not match the checked line")
     return 0
 
 
