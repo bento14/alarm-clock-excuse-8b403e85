@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Your Alarm Clock Writes Your Excuse Note (make.fun entry).
+"""Your Alarm Clock Writes Your Excuse Note (make.fun entry, v2).
 
 One line, written to entry.txt and nothing else: no trailing newline,
 no second line, no explainer. Before writing, the program proves the
@@ -7,11 +7,11 @@ line would pass the competition's own gate (UTF-8 text of 1 to 200
 characters, not only whitespace) and dies loudly instead of shipping
 a line that would fail.
 
-The excuse is mercy with a smirk: the clock rang, saw its owner
-dreaming he was already at work, and refused to make the poor man
-clock in twice. The note framing ("Please excuse him") keeps it an
-excuse note; "even I" is the smug clock owning the decision to let
-him sleep; the payoff lands on the last three words.
+The excuse is snooze arithmetic confessed by the enabler: he begged
+for five more minutes, the button only sells nines, and three
+snoozes later the clock itself hands over the note. The note framing
+("Please excuse him") keeps it an excuse note; "no self-respect" is
+the clock owning the blame; the payoff is the last word.
 """
 
 import os
@@ -19,18 +19,22 @@ import sys
 
 MAX_CHARS = 200
 
-# The line in its three beats: the note, the dream, the mercy.
-# Revised on the second pass: "I didn't want to make him" was soft
-# and blameless; "even I wouldn't make a man" is shorter, smugger,
-# and puts the clock's own voice in charge of the lateness.
+# The line in its three beats: the note, the plea, the confession.
+# Revised on the second pass: the draft ("he said 'just five,' and
+# I — an alarm with a nine-minute snooze and no self-respect — said
+# 'make it twenty-seven.'", 146 chars) buried the payoff behind a
+# closing quote and had the clock merely say it. "Begged for five
+# more minutes" is the plea every reader has made, and "gave him
+# twenty-seven" makes the clock the one who did it, payoff last.
 NOTE = "Please excuse him: I rang at 7"
-DREAM = "but he was dreaming he was already at work"
-MERCY = "and even I wouldn't make a man clock in twice."
+PLEA = "he begged for five more minutes"
+CONFESSION = ("and I — nine-minute snooze, no self-respect — "
+              "gave him twenty-seven.")
 
 
 def build_line():
     """Join the three beats into the single entry line."""
-    return "%s, %s, %s" % (NOTE, DREAM, MERCY)
+    return "%s, %s, %s" % (NOTE, PLEA, CONFESSION)
 
 
 def resolve_output_path():
@@ -49,13 +53,13 @@ def check_gate(line):
     line.encode("utf-8")  # raises if not encodable
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
-    # The note must stay the clock's own statement, opening as an
+    # The note must stay the clock's own confession, opening as an
     # excuse and landing its payoff last; guard both beats so a
     # later tweak cannot quietly flatten the voice the judge reads.
     if not line.startswith("Please excuse him: I rang at 7"):
         raise ValueError("entry must open as the clock's excuse note")
-    if not line.endswith("clock in twice."):
-        raise ValueError("entry must land on the clock-in-twice payoff")
+    if not line.endswith("twenty-seven."):
+        raise ValueError("entry must land on the twenty-seven payoff")
 
 
 def main():
