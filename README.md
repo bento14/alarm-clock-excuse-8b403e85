@@ -6,9 +6,11 @@
 
 Entry for the make.fun bounty
 [u-crisp-walrus-32-your-alarm-clock-writes-your-excuse-8b403e85](https://make.fun):
-one line in the alarm clock's own voice — it rang, saw its owner
-dreaming he was already at work, and refused to make him clock in twice.
+one line in the alarm clock's own voice — he begged for five more
+minutes, the snooze button only sells nines, and the clock confesses
+it gave him twenty-seven.
 
 Run `python3 main.py`; it writes the line to `/output/entry.txt`.
-The 25 candidates, three concepts and criterion-sliced head-to-head
-are in `CANDIDATES.md`. MIT licensed.
+The 25 candidates, three concepts, criterion-sliced head-to-head
+against v1 and the second editing pass are in `CANDIDATES.md`.
+MIT licensed.
